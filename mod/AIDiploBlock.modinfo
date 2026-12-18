@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AIDiploBlock - Block AI Diplomacy Pop-ups / 屏蔽AI外交弹窗 1.0.0: host mod of one Civ6DllLoader GameCore plugin.
+     It carries the shell and the runtime of the official Civ6DllLoader 1.5.5 release, unchanged and with the loader
+     author's permission (THIRD_PARTY_Civ6DllLoader.txt): while the loader is not installed,
+     Config/AIDiploBlock_LoaderShell.sql points the Gathering Storm GameCore at the shell, which installs the loader once
+     and asks for a restart. InGameActions holds one inert ImportFiles only to keep this AffectsSavedGames=0 mod in the
+     game's mods when a game starts, so that the SQL runs. Settings: Binaries/Win64/Plugins/GameCore/AIDiploBlock.ini. -->
+<Mod id="d613a988-9c74-483b-989e-42a15a0368d6" version="1">
+  <Properties>
+    <Name>LOC_AIDIPLOBLOCK_NAME</Name>
+    <Description>LOC_AIDIPLOBLOCK_DESCRIPTION</Description>
+    <Teaser>LOC_AIDIPLOBLOCK_TEASER</Teaser>
+    <Authors>bingyang1132</Authors>
+    <AffectsSavedGames>0</AffectsSavedGames>
+    <CompatibleVersions>1.2,2.0</CompatibleVersions>
+  </Properties>
+  <LocalizedText>
+    <Text id="LOC_AIDIPLOBLOCK_NAME">
+      <en_US>Block AI Diplomacy Pop-ups</en_US>
+      <zh_Hans_CN>屏蔽AI外交弹窗</zh_Hans_CN>
+    </Text>
+    <Text id="LOC_AIDIPLOBLOCK_TEASER">
+      <en_US>Single player: AI trade offers, demands, denouncements, warnings and praise no longer interrupt you. Loader included.</en_US>
+      <zh_Hans_CN>单机：AI 发来的交易、索要、谴责、警告、夸奖不再弹窗打断你。自带加载器。</zh_Hans_CN>
+    </Text>
+    <Text id="LOC_AIDIPLOBLOCK_DESCRIPTION">
+      <en_US>Version 1.0.0. Single player only. The AI no longer interrupts you with trade offers, demands, denouncements, warnings, praise, or alliance and open-borders requests, so your turns stay quiet. War declarations, first meetings, peace offers, delegations, embassies and friendship still pop up as usual. A blocked request is simply dropped: the AI does not wait for an answer and its turn ends normally. Your own diplomacy is not affected: you can still open trades and talks with any AI. Each category can be set to popup or block in Binaries/Win64/Plugins/GameCore/AIDiploBlock.ini. Requires Gathering Storm and Civ6DllLoader (included: the first game installs it and asks for one restart). Current game version only; on another version it switches itself off. Does nothing in multiplayer or hotseat. Saves do not depend on it.[NEWLINE][NEWLINE]Author: bingyang1132</en_US>
+      <zh_Hans_CN>版本 1.0.0。仅单机。AI 不再用交易提案、索要、谴责、警告、夸奖、同盟和开放边境请求打断你，回合清静。宣战、初次见面、求和、代表团、使馆、友谊照旧弹出。被屏蔽的请求直接作废：AI 不等你回答，它的回合照常结束。你自己的外交不受影响：照样可以主动找任何 AI 交易、谈判。每一类都可以在 Binaries/Win64/Plugins/GameCore/AIDiploBlock.ini 里改成 popup（弹出）或 block（屏蔽）。需要“风云变幻”和 Civ6DllLoader（已附带：第一次开局自动安装，提示重启一次）。只支持当前游戏版本，版本不对时自动不生效。联机、热座时不起作用。不影响存档。[NEWLINE][NEWLINE]作者：bingyang1132</zh_Hans_CN>
+    </Text>
+  </LocalizedText>
+  <Dependencies>
+    <Mod id="4873eb62-8ccc-4574-b784-dda455e74e68" title="Expansion: Gathering Storm" />
+  </Dependencies>
+  <FrontEndActions>
+    <UpdateDatabase id="AIDiploBlock_LoaderShell">
+      <Properties>
+        <LoadOrder>100</LoadOrder>
+      </Properties>
+      <File>Config/AIDiploBlock_LoaderShell.sql</File>
+    </UpdateDatabase>
+  </FrontEndActions>
+  <InGameActions>
+    <ImportFiles id="AIDiploBlock_InGameMarker">
+      <Properties>
+        <LoadOrder>100</LoadOrder>
+      </Properties>
+      <File>Config/AIDiploBlock_InGame.txt</File>
+    </ImportFiles>
+  </InGameActions>
+  <Files>
+    <File>Config/AIDiploBlock_LoaderShell.sql</File>
+    <File>Config/AIDiploBlock_InGame.txt</File>
+    <File>Binaries/Win64/GameCore_XP2_Shell_FinalRelease.dll</File>
+    <File>Binaries/Win64/Civ6DllLoader.runtime.dll</File>
+    <File>Binaries/Win64/Plugins/GameCore/AIDiploBlock.dll</File>
+    <File>Binaries/Win64/Plugins/GameCore/AIDiploBlock.ini</File>
+  </Files>
+</Mod>
